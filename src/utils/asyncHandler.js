@@ -1,12 +1,12 @@
 // promises mathod 
-const asynnHandler = (requestHandler) => {
-    (req, res, next)=> {
+const asyncHandler = (requestHandler) => {
+    return (req, res, next)=> {
         Promise.resolve(requestHandler(req, res, next)).catch((err)=>next(err))
     }
 }
 
 
-export {asynnHandler}
+export {asyncHandler}
 // try and catch method:
 // const asyncHandler = (fn) => async (req, res, next) => {
 //     try {
